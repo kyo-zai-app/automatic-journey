@@ -1,0 +1,34 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel="stylesheet" href="css/app.css"><title>P3-10｜ことばの印刷機</title>
+
+<dialog id="mixer"><header><strong>音の調整</strong><button id="mixDone">閉じる</button></header>
+<div id="main9"></div><div class="strip"><strong>効果音量</strong><input id="master9" type="range" min="0" max="150" step="5"><b id="mp9"></b><button id="hear9">試聴</button></div><div id="finish12"></div><details><summary>印刷機の効果音</summary><div id="strips"></div></details><footer><button id="allOn">効果音を全てON</button><button id="allOff">全てOFF（効果音）</button><button id="baseOnly">基本3音に戻す</button><button id="mixReset12">標準に戻す</button></footer>
+<small>読み上げと評価音声は効果音量に連動しません。オフの音も試聴できます。設定はこの端末のブラウザに自動保存します。</small></dialog>
+<dialog id="panel"><strong>M34 P3-10　演出速度</strong><section style="border-left:4px solid #efbb62;padding:5px 12px;margin:12px 0;background:#ffffff09;font-variant-numeric:tabular-nums">回答から次の入力までの目安<br><b id="avg" style="color:#ffcc70;font-size:1.35em"></b><br><small id="spanTime"></small></section><small>速度は学習設定から変更できます。</small><label>スタンプ（溜め・押印）<output id="o0"></output><input type="range" min="70" max="200" step="5" id="r0"></label><label>下降<output id="o1"></output><input type="range" min="70" max="200" step="5" id="r1"></label><label>上昇<output id="o2"></output><input type="range" min="70" max="200" step="5" id="r2"></label><label>紙送り<output id="o3"></output><input type="range" min="70" max="200" step="5" id="r3"></label><button id="normal">速度だけ100%に戻す</button><p>上へ150以上動かして離すと回答します。途中で戻すと取り消せます。</p><label>下端の余白 <output id="bo"></output><input id="bb" type="range" min="0" max="160" step="10"></label>
+<label><input id="guide" type="checkbox"> 操作中に境界線を表示</label>
+<small>判定距離はタッチ開始点から上方向に150で固定です。余白を増やすと機械全体が少し縮みます。</small>
+<p id="log">操作後にここで移動量を確認できます。</p>
+<button id="defaults">初期値に戻す</button><button id="done">閉じる</button></dialog>
+<dialog id="learn">
+<header><strong>学習設定　<small>P3-10</small></strong><button id="cancel9">閉じる</button></header>
+<section><div class="group9"><b>出題することば</b><strong id="total9"></strong><label><input type="checkbox" id="only9">選択中のみ</label></div>
+<div class="group9"><button id="vol1">第1集 42語</button><button id="vol2">第2集 40語</button><button id="vol0">全82語</button><label>印字方式 <select id="print10"><option value="B">B　標準</option><option value="C">C　字間広め</option></select></label></div><div class="group9" id="groups9"></div><div id="deck9"></div>
+<small>カードをタップして追加・解除。指定順では選んだ順に出題します。</small></section>
+<section><div class="group9"><b>出題</b><select id="round9" aria-label="問題数"><option value="3">3問</option><option value="5">5問</option><option value="6">6問</option><option value="7">7問</option><option value="10">10問</option><option value="0">無制限</option></select><select id="seq9" aria-label="出題順"><option>ランダム</option><option>指定順</option></select><label><input id="dummy9" type="checkbox">ダミー文字</label></div>
+<div class="group9"><b>絵の種類</b><label><input id="art0" type="checkbox">写真風</label><label><input id="art1" type="checkbox">イラスト風</label></div>
+<div class="group9"><b>操作</b><select id="tap9" aria-label="操作"><option>フリック</option><option>二連タップ</option></select><b>ヒント</b><select id="hint9" aria-label="見本文字"><option>なし</option><option>うすく</option><option>こく</option></select></div>
+<div class="group9"><b>タッチで読み上げ</b><label><input id="pic9" type="checkbox">絵</label><label><input id="kana9" type="checkbox">文字</label></div>
+<details><summary>演出速度</summary><p id="time9"></p><button id="hundred9">速度を100％に戻す</button><div id="speeds9"></div></details></section>
+<section><div class="group9"><b>プリセット</b><select id="records9" aria-label="プリセット一覧"></select><button id="load9">呼び出す</button></div>
+<div class="group9" style="margin-top:8px"><input id="title9" placeholder="登録名" maxlength="24" size="15"><button id="save9">新規登録</button><button id="write9">上書き</button><button id="rename9">名称変更</button><button id="delete9">削除</button></div><small id="msg9" role="status"></small></section>
+<footer><small id="info9"></small><button id="go9" class="go9">この設定ではじめる</button></footer></dialog>
+<dialog id="end9"><h2>できたね！</h2><p id="result9"></p><button id="again9">もういちど</button> <button id="edit9">学習設定</button></dialog>
+<nav><button id="teach">学習設定</button><b id="progress"></b><button id="retry">やり直す</button><button id="skip">次の問題</button><button id="audio" aria-pressed="true">読み上げ</button><button id="settings">演出・位置</button><button id="demo">自動見本</button><button id="manual">自分で操作</button><button id="fs">全画面</button><button id="mixOpen">音の調整</button></nav><button id="show">操作</button><canvas id="album11" width="1650" height="1146"></canvas><canvas id=v width=1564 height=1086></canvas><div id="loading10" role="status"><span id="loadText">準備中…</span><button id="retry10" hidden>再読み込み</button></div><script src="data/words.js"></script>
+<script src="audio/effects.js"></script>
+<script src="audio/letters.js"></script>
+<script src="audio/words.js"></script>
+<script src="js/machine.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/round.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/printer.js"></script>
+<script src="js/album.js"></script>
